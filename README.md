@@ -1,51 +1,50 @@
 # F1 Data Pipeline
 
-This repository contains a set of Python scripts and resources for building a data pipeline around Formula 1 (F1) racing data. The workspace is organized into multiple folders that correspond to bronze, silver, and gold layers of data processing, along with supporting utilities and configuration files.
+This repository contains Jupyter notebooks for building a data pipeline around Formula 1 (F1) racing data. The workspace is organized into multiple folders that correspond to bronze, silver, and gold layers of data processing, along with supporting utilities and configuration files.
 
 ## Repository Structure
 
-- `img/` - images or visual assets (if any).
-- `notebooks/` - Jupyter notebooks for experimentation and documentation.
-- `dev/` - development scripts and utilities for working with Azure Databricks and ADLS.
-  - `access_adls_using_service_principal.py` - example accessing ADLS with service principal.
-  - `mount_adls_using_service_principal.py` - mounting ADLS in Databricks.
-  - `dbutils.py` - helper functions for Databricks utilities.
-  - `secret scope overview.py` - overview of secret scopes.
-  - other helper scripts.
-- `f1-bronze/` - bronze layer scripts for initializing raw tables.
-  - `01. create_bronze_tables.py` - script to create bronze tables.
-- `f1-silver/` - silver layer ingestion scripts for various F1 data entities.
-  - `01. create silver db.py`
-  - `02. ingest circuits data.py`
-  - `03. ingest constructors data.py`
-  - `04. ingest drivers data.py`
-  - `05. ingest laps data.py`
-  - `06. ingest pitstops data.py`
-  - `07. ingest qualifying data.py`
-  - `08. ingest races data.py`
-  - `09. ingest results data.py`
-- `f1-gold/` - gold layer transformation and reporting scripts.
-  - `01. create gold db.py`
-  - `02. race results.py`
-- `includes/` - shared modules and configuration.
-  - `common_functions.py` - reusable functions for the pipeline.
-  - `configuration.py` - configuration settings.
-  - `mount adls.py` - utilities for mounting ADLS.
-- `source/` - raw data files used in ingestion.
-  - `circuits.csv`, `races.csv`, etc.
-  - subfolders for `lap_times` and `qualifying` split files.
+- `notebooks/` - Jupyter notebooks for data pipeline orchestration.
+  - `dev/` - development utilities for working with Azure Databricks and ADLS.
+    - `access_adls_using_service_principal.ipynb` - accessing ADLS with service principal.
+    - `mount_adls_using_service_principal.ipynb` - mounting ADLS in Databricks.
+    - `dbutils.ipynb` - Databricks utilities reference.
+    - `secret scope overview.ipynb` - secret scopes documentation.
+  - `f1-bronze/` - bronze layer notebooks for initializing raw tables.
+    - `01. create_bronze_tables.ipynb` - create bronze layer tables from raw data.
+  - `f1-silver/` - silver layer ingestion notebooks for various F1 data entities.
+    - `01. create silver db.ipynb` - initialize silver database.
+    - `02. ingest circuits data.ipynb`
+    - `03. ingest constructors data.ipynb`
+    - `04. ingest drivers data.ipynb`
+    - `05. ingest laps data.ipynb`
+    - `06. ingest pitstops data.ipynb`
+    - `07. ingest qualifying data.ipynb`
+    - `08. ingest races data.ipynb`
+    - `09. ingest results data.ipynb`
+  - `f1-gold/` - gold layer transformation and reporting notebooks.
+    - `01. create gold db.ipynb` - initialize gold database.
+    - `02. race results.ipynb` - race results transformations.
+  - `includes/` - shared notebook modules and configuration.
+    - `common_functions.ipynb` - reusable functions for the pipeline.
+    - `configuration.ipynb` - configuration and setup.
+    - `mount adls.ipynb` - ADLS mounting utilities.
 
 ## Getting Started
 
-1. **Prerequisites**: Python environment with necessary dependencies (e.g., PySpark, Databricks utilities if applicable).
-2. **Data**: Place your F1 CSV/JSON files in the `source/` directory or configure access to ADLS.
-3. **Run Scripts**: Follow the layer order—start with bronze creation, ingest silver data, then run gold transformations.
-4. **Development**: Use scripts in `dev/` and notebooks for experimentation and Azure Databricks setup.
+1. **Prerequisites**: Jupyter environment with PySpark and Azure Data Lake Storage connectivity.
+2. **Configuration**: Update connection strings and mount paths in `notebooks/includes/configuration.ipynb` as needed.
+3. **Execution**: Open notebooks in Jupyter or VS Code and run cells sequentially:
+   - Start with bronze layer notebooks to create base tables.
+   - Run silver layer ingestion notebooks for data transformation.
+   - Execute gold layer notebooks for final reporting structures.
+4. **Development**: Use notebooks in `notebooks/dev/` for prototyping and troubleshooting.
+
 
 ## Notes
 
-- The pipeline is designed for use with Azure Databricks and ADLS; adjust configuration in `includes/configuration.py` as needed.
-- Scripts use common utilities located in `includes/common_functions.py`.
+- The pipeline is designed for Azure Databricks and ADLS environments; adjust paths in configuration notebooks as needed.
+- Notebooks use shared utilities from `notebooks/includes/` for consistency.
 
 ## License
 
