@@ -1,0 +1,17 @@
+# Ignore image assets and raw data folders
+img/
+source/
+
+# Python related
+__pycache__/
+*.py[cod]
+
+# Jupyter notebooks checkpoints
+.ipynb_checkpoints/
+
+# Databricks files
+*.dbc
+
+# Environment
+venv/
+.env
